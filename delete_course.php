@@ -1,0 +1,1 @@
+<?php require 'config.php'; if(!is_logged_in()){ header('Location: login.php'); exit; } if(!$_SESSION['is_admin']){ echo 'Admin only'; exit; } $id=intval($_GET['id']??0); $conn=db(); $conn->query("DELETE FROM courses WHERE id=$id"); header('Location: admin.php'); exit; ?>
